@@ -1,0 +1,89 @@
+package aiss.bitbucketminer.model.miner;
+
+import aiss.bitbucketminer.model.raw.commit.RawCommit;
+import aiss.bitbucketminer.model.raw.project.RawProject;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.util.List;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class MinerProject {
+
+    @JsonProperty("id")
+    private String id;
+
+    @JsonProperty("name")
+    private String name;
+
+    @JsonProperty("web_url")
+    private String web_url;
+
+    @JsonProperty("commits")
+    private List<MinerCommit> commits;
+
+    public MinerProject(
+            RawProject rawProject,
+            List<RawCommit> rawCommits
+    ) {
+        this.id = rawProject.getUuid();
+        this.name = rawProject.getName();
+        this.web_url = rawProject.getWebsite();
+        this.commits = this.parseCommits(rawCommits);
+    }
+
+    public List<MinerCommit> parseCommits (List<RawCommit> rawCommits) {
+        return rawCommits.stream().map(MinerCommit::new).toList();
+    }
+
+    @JsonProperty("id")
+    public String getId() {
+        return id;
+    }
+
+    @JsonProperty("id")
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    @JsonProperty("name")
+    public String getName() {
+        return name;
+    }
+
+    @JsonProperty("name")
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    @JsonProperty("web_url")
+    public String getWeb_url() {
+        return web_url;
+    }
+
+    @JsonProperty("web_url")
+    public void setWeb_url(String web_url) {
+        this.web_url = web_url;
+    }
+
+    @JsonProperty("commits")
+    public List<MinerCommit> getCommits() {
+        return commits;
+    }
+
+    @JsonProperty("commits")
+    public void setCommits(List<MinerCommit> commits) {
+        this.commits = commits;
+    }
+
+    @Override
+    public String toString() {
+        return "MinerProject{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
+                ", web_url='" + web_url + '\'' +
+                ", commits=" + commits +
+                '}';
+    }
+
+}
