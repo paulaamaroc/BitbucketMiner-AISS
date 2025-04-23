@@ -8,7 +8,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.client.RestTemplate;
 
 @Service
@@ -34,7 +33,7 @@ public class ProjectService {
             );
 
             return response.getBody();
-        } catch (RestClientResponseException e) {
+        } catch (Exception e) {
             return null;
         }
     }
