@@ -1,6 +1,7 @@
 package aiss.bitbucketminer.model.miner;
 
 import aiss.bitbucketminer.model.raw.commit.RawCommit;
+import aiss.bitbucketminer.model.raw.issue.RawIssue;
 import aiss.bitbucketminer.model.raw.project.RawProject;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -22,18 +23,27 @@ public class MinerProject {
     @JsonProperty("commits")
     private List<MinerCommit> commits;
 
+    @JsonProperty("issues")
+    private List<MinerIssue> issues;
+
     public MinerProject(
             RawProject rawProject,
-            List<RawCommit> rawCommits
+            List<RawCommit> rawCommits,
+            List<RawIssue> rawIssues
     ) {
         this.id = rawProject.getUuid();
         this.name = rawProject.getName();
         this.web_url = rawProject.getWebsite();
         this.commits = this.parseCommits(rawCommits);
+        this.issues = this.parseIssues(rawIssues);
     }
 
     public List<MinerCommit> parseCommits (List<RawCommit> rawCommits) {
         return rawCommits.stream().map(MinerCommit::new).toList();
+    }
+
+    public List<MinerIssue> parseIssues (List<RawIssue> rawIssues) {
+        return rawIssues.stream().map(MinerIssue::new).toList();
     }
 
     @JsonProperty("id")

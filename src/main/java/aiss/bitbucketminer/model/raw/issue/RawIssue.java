@@ -20,8 +20,8 @@ public class RawIssue {
     @JsonProperty("kind")
     private String kind;
 
-//    @JsonProperty("priority")
-//    private String priority;
+    @JsonProperty("priority")
+    private String priority;
 
     @JsonProperty("created_on")
     private String created_on;
@@ -41,8 +41,8 @@ public class RawIssue {
     @JsonProperty("reporter")
     private RawUser reporter;
 
-//    @JsonProperty("assignee")
-//    private RawIssueField assignee;
+    @JsonProperty("assignee")
+    private RawUser assignee;
 //
 //    @JsonProperty("milestone")
 //    private RawIssueField milestone;
@@ -94,57 +94,36 @@ public class RawIssue {
     }
 
     @JsonProperty("kind")
-    public void setKind(String kind) {
-        this.kind = kind;
-    }
+    public void setKind(String kind) {this.kind = kind;}
 
-//    public String getPriority() {
-//        return priority;
-//    }
-//
-//    public void setPriority(String priority) {
-//        this.priority = priority;
-//    }
+    @JsonProperty("priority")
+    public String getPriority() {return priority;}
+
+    @JsonProperty("priority")
+    public void setPriority(String priority) {this.priority = priority;}
+
+    @JsonProperty("created_on") public String getCreated_on() {return created_on;}
 
     @JsonProperty("created_on")
-    public String getCreated_on() {
-        return created_on;
-    }
-
-    @JsonProperty("created_on")
-    public void setCreated_on(String created_on) {
-        this.created_on = created_on;
-    }
+    public void setCreated_on(String created_on) {this.created_on = created_on;}
 
     @JsonProperty("updated_on")
-    public String getUpdated_on() {
-        return updated_on;
-    }
+    public String getUpdated_on() {return updated_on;}
 
     @JsonProperty("updated_on")
-    public void setUpdated_on(String updated_on) {
-        this.updated_on = updated_on;
-    }
+    public void setUpdated_on(String updated_on) {this.updated_on = updated_on;}
 
     @JsonProperty("edited_on")
-    public String getEdited_on() {
-        return edited_on;
-    }
+    public String getEdited_on() {return edited_on;}
 
     @JsonProperty("edited_on")
-    public void setEdited_on(String edited_on) {
-        this.edited_on = edited_on;
-    }
+    public void setEdited_on(String edited_on) {this.edited_on = edited_on;}
 
     @JsonProperty("votes")
-    public Integer getVotes() {
-        return votes;
-    }
+    public Integer getVotes() {return votes;}
 
     @JsonProperty("votes")
-    public void setVotes(Integer votes) {
-        this.votes = votes;
-    }
+    public void setVotes(Integer votes) {this.votes = votes;}
 
 //    public RawIssueField getRepository() {
 //        return repository;
@@ -164,13 +143,13 @@ public class RawIssue {
         this.reporter = reporter;
     }
 
-//    public RawIssueField getAssignee() {
-//        return assignee;
-//    }
-//
-//    public void setAssignee(RawIssueField assignee) {
-//        this.assignee = assignee;
-//    }
+    public RawUser getAssignee() {
+        return assignee;
+    }
+
+    public void setAssignee(RawUser assignee) {
+        this.assignee = assignee;
+    }
 //
 //    public RawIssueField getMilestone() {
 //        return milestone;
@@ -196,13 +175,10 @@ public class RawIssue {
 //        this.component = component;
 //    }
 //
-//    public RawIssueContent getContent() {
-//        return content;
-//    }
-//
-//    public void setContent(RawIssueContent content) {
-//        this.content = content;
-//    }
+    public RawIssueContent getContent() {return content;}
+
+    public void setContent(RawIssueContent content) {
+        this.content = content; }
 
     @Override
     public String toString() {
@@ -217,8 +193,8 @@ public class RawIssue {
                 ", edited_on='" + edited_on + '\'' +
                 ", votes=" + votes +
 //                ", repository=" + repository +
-//                ", reporter=" + reporter +
-//                ", assignee=" + assignee +
+                ", reporter=" + reporter +
+                ", assignee=" + assignee +
 //                ", milestone=" + milestone +
 //                ", version=" + version +
 //                ", component=" + component +
