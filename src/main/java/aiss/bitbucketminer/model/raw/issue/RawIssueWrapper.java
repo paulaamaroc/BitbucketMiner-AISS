@@ -23,7 +23,7 @@ public class RawIssueWrapper {
     private String previous;
 
     @JsonProperty("values")
-    private List<RawIssue> issues;
+    private List<RawIssue> values;
 
 
     @JsonProperty("size")
@@ -38,7 +38,7 @@ public class RawIssueWrapper {
     public Integer getPage() {
         return page;
     }
-    @JsonProperty("pagelen")
+    @JsonProperty("page")
     public void setPage(Integer page) {
         this.page = page;
     }
@@ -69,13 +69,13 @@ public class RawIssueWrapper {
     }
 
     @JsonProperty("values")
-    public List<RawIssue> getIssues() {
-        return issues;
+    public List<RawIssue> getValues() {
+        return values;
     }
 
     @JsonProperty("values")
-    public void setIssues(List<RawIssue> issues) {
-        this.issues = issues;
+    public void setValues(List<RawIssue> values) {
+        this.values = values;
     }
 
     @Override
@@ -86,7 +86,7 @@ public class RawIssueWrapper {
                 ", pagelen=" + pagelen +
                 ", next='" + next + '\'' +
                 ", previous='" + previous + '\'' +
-                ", issues=" + issues +
+                ", values=" + values +
                 '}';
     }
 }

@@ -3,8 +3,10 @@ package aiss.bitbucketminer.controller;
 import aiss.bitbucketminer.exception.ProjectNotFoundException;
 import aiss.bitbucketminer.model.miner.MinerProject;
 import aiss.bitbucketminer.model.raw.commit.RawCommit;
+import aiss.bitbucketminer.model.raw.issue.RawIssue;
 import aiss.bitbucketminer.model.raw.project.RawProject;
 import aiss.bitbucketminer.service.CommitService;
+import aiss.bitbucketminer.service.IssueService;
 import aiss.bitbucketminer.service.ProjectService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -21,6 +23,9 @@ public class ProjectController {
     @Autowired
     CommitService commitService;
 
+    @Autowired
+    IssueService issueService;
+
     @GetMapping("/{workspace}/{repo_slug}")
     public MinerProject findOne(
             @PathVariable String workspace,
@@ -36,7 +41,9 @@ public class ProjectController {
         }
 
         List<RawCommit> rawCommits = this.commitService.getRawCommits(workspace, repo_slug, nCommits, maxPages);
-        return new MinerProject(rawProject, rawCommits);
+        List<RawIssue> rawIssues = this.issueService.getRawIssues(workspace, repo_slug, nIssues, maxPages);
+
+        return new MinerProject(rawProject, rawCommits, rawIssues);
     }
 
 }

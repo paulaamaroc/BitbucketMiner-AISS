@@ -35,15 +35,15 @@ public class RawIssue {
     @JsonProperty("votes")
     private Integer votes;
 
-//    @JsonProperty("repository")
-//    private RawIssueField repository;
+    @JsonProperty("repository")
+    private RawIssueRepository repository;
 
     @JsonProperty("reporter")
     private RawUser reporter;
 
     @JsonProperty("assignee")
     private RawUser assignee;
-//
+
 //    @JsonProperty("milestone")
 //    private RawIssueField milestone;
 //
@@ -102,7 +102,8 @@ public class RawIssue {
     @JsonProperty("priority")
     public void setPriority(String priority) {this.priority = priority;}
 
-    @JsonProperty("created_on") public String getCreated_on() {return created_on;}
+    @JsonProperty("created_on")
+    public String getCreated_on() {return created_on;}
 
     @JsonProperty("created_on")
     public void setCreated_on(String created_on) {this.created_on = created_on;}
@@ -125,13 +126,15 @@ public class RawIssue {
     @JsonProperty("votes")
     public void setVotes(Integer votes) {this.votes = votes;}
 
-//    public RawIssueField getRepository() {
-//        return repository;
-//    }
-//
-//    public void setRepository(RawIssueField repository) {
-//        this.repository = repository;
-//    }
+    @JsonProperty("repository")
+    public RawIssueRepository getRepository() {
+        return repository;
+    }
+
+    @JsonProperty("repository")
+    public void setRepository(RawIssueRepository repository) {
+        this.repository = repository;
+    }
 
     @JsonProperty("reporter")
     public RawUser getReporter() {
@@ -143,14 +146,16 @@ public class RawIssue {
         this.reporter = reporter;
     }
 
+    @JsonProperty("assignee")
     public RawUser getAssignee() {
         return assignee;
     }
 
+    @JsonProperty("assignee")
     public void setAssignee(RawUser assignee) {
         this.assignee = assignee;
     }
-//
+
 //    public RawIssueField getMilestone() {
 //        return milestone;
 //    }
@@ -174,11 +179,14 @@ public class RawIssue {
 //    public void setComponent(RawIssueField component) {
 //        this.component = component;
 //    }
-//
+
+    @JsonProperty("content")
     public RawIssueContent getContent() {return content;}
 
+    @JsonProperty("content")
     public void setContent(RawIssueContent content) {
-        this.content = content; }
+        this.content = content;
+    }
 
     @Override
     public String toString() {

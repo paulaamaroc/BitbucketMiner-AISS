@@ -5,10 +5,6 @@ import aiss.bitbucketminer.model.raw.comment.RawComment;
 import aiss.bitbucketminer.model.raw.issue.RawIssue;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,11 +33,9 @@ public class MinerIssue {
     @JsonProperty("closed_at")
     private String closed_at;
 
-    @ManyToOne(fetch = FetchType.LAZY)
     @JsonProperty("author")
     private MinerUser author;
 
-    @ManyToOne(fetch = FetchType.LAZY)
     @JsonProperty("assignee")
     private MinerUser assignee;
 
@@ -51,15 +45,11 @@ public class MinerIssue {
     @JsonProperty("votes")
     private int votes;
 
-    @OneToMany(mappedBy = "issue")
     @JsonProperty("comments")
     private List<MinerComment> comments;
 
-    @JsonProperty("projectId")
-    private String projectId;
-
     //Constructor con RawIssue
-    public MinerIssue(RawIssue rawIssue, String projectId, List<MinerComment> comments) {
+    public MinerIssue(RawIssue rawIssue) {
         if (rawIssue.getId() != null) {
             this.id = String.valueOf(rawIssue.getId());
         }
@@ -75,16 +65,19 @@ public class MinerIssue {
             this.closed_at = null;
         }
 
-        this.author = rawIssue.getReporter() != null ? new MinerUser(rawIssue.getReporter()) : null;
-        this.assignee = rawIssue.getAssignee() != null ? new MinerUser(rawIssue.getAssignee()) : null;
-        this.comments = comments != null ? comments : new ArrayList<MinerComment>();
-        this.projectId = projectId;
+//        this.author = rawIssue.getReporter() != null ? new MinerUser(rawIssue.getReporter()) : null;
+//        this.assignee = rawIssue.getAssignee() != null ? new MinerUser(rawIssue.getAssignee()) : null;
+        this.comments = this.parseComments(List.of());
 
         this.labels = new ArrayList<>();
         if(rawIssue.getKind() != null) {this.labels.add(rawIssue.getKind());}
         if(rawIssue.getPriority() != null) {this.labels.add(rawIssue.getPriority());}
 
         this.votes = rawIssue.getVotes();
+    }
+
+    public List<MinerComment> parseComments (List<RawComment> rawComments) {
+        return rawComments.stream().map(MinerComment::new).toList();
     }
 
     //Getters and Setters
@@ -161,11 +154,11 @@ public class MinerIssue {
     @JsonProperty("comments")
     public void setComments(List<MinerComment> comments) {this.comments = comments;}
 
-    @JsonProperty("projectId")
-    public String getProjectId() {return projectId;}
-
-    @JsonProperty("projectId")
-    public void setProjectId(String projectId) {this.projectId = projectId;}
+//    @JsonProperty("projectId")
+//    public String getProjectId() {return projectId;}
+//
+//    @JsonProperty("projectId")
+//    public void setProjectId(String projectId) {this.projectId = projectId;}
 
     @Override
     public String toString() {
@@ -177,12 +170,12 @@ public class MinerIssue {
                 ", created_at='" + created_at + '\'' +
                 ", updated_at='" + updated_at + '\'' +
                 ", closed_at='" + closed_at + '\'' +
-                ", author=" + author +
-                ", assignee=" + assignee +
+//                ", author=" + author +
+//                ", assignee=" + assignee +
                 ", labels=" + labels +
                 ", votes=" + votes +
                 ", comments=" + comments +
-                ", projectId='" + projectId + '\'' +
+//                ", projectId='" + projectId + '\'' +
                 '}';
     }
 }
