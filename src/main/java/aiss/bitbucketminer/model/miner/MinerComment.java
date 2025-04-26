@@ -25,12 +25,10 @@ public class MinerComment {
     @JsonProperty("updated_at")
     private String updated_at;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name =  "user_id")
+    @JsonProperty("user")
     private MinerUser user;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name =  "issue_id")
+    @JsonProperty("issue")
     private MinerIssue issue;
 
     public MinerComment(RawComment rawComment) {
