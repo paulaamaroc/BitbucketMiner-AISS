@@ -59,6 +59,7 @@ public class CommentService {
 
             return rawComments;
         } catch (Exception e) {
+            e.printStackTrace();
             return List.of();
         }
     }

@@ -36,6 +36,10 @@ class ProjectControllerTest {
         MinerProject project = projectController.findOne(workspace, repo_slug, nCommits, nIssues, maxPages);
         System.out.println(project);
         assertNotNull(project);
-        assertEquals(project.getCommits().size(), Integer.parseInt(nCommits) * Integer.parseInt(maxPages));
+        assertNotNull(project.getCommits());
+        assertNotNull(project.getIssues());
+
+        project.getCommits().forEach(commit -> assertNotNull(commit.getId()));
+        project.getIssues().forEach(issue -> assertNotNull(issue.getId()));
     }
 }

@@ -89,6 +89,16 @@ public class MinerProject {
         this.commits = commits;
     }
 
+    @JsonProperty("issues")
+    public List<MinerIssue> getIssues() {
+        return issues;
+    }
+
+    @JsonProperty("issues")
+    public void setIssues(List<MinerIssue> issues) {
+        this.issues = issues;
+    }
+
     @Override
     public String toString() {
         return "MinerProject{" +
