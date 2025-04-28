@@ -1,11 +1,8 @@
 package aiss.bitbucketminer.model.raw.comment;
 
-import aiss.bitbucketminer.model.raw.issue.RawIssue;
+import aiss.bitbucketminer.model.raw.user.RawUser;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import aiss.bitbucketminer.model.raw.user.RawUser;
-
-import java.util.Map;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class RawComment {
@@ -22,7 +19,8 @@ public class RawComment {
     @JsonProperty("content")
     private RawCommentContent content;
 
-
+    @JsonProperty("user")
+    private RawUser author;
 
     // Getters & Setters
 
@@ -58,14 +56,21 @@ public class RawComment {
     @JsonProperty("content")
     public void setContent(RawCommentContent content) {this.content = content;}
 
+    @JsonProperty("user")
+    public RawUser getAuthor() {return author;}
+
+    @JsonProperty("user")
+    public void setAuthor(RawUser author) {this.author = author;}
 
     @Override
     public String toString() {
         return "RawComment{" +
                 "id=" + id +
-                ", createdOn='" + created_on + '\'' +
-                ", updatedOn='" + updated_on + '\'' +
+                ", created_on='" + created_on + '\'' +
+                ", updated_on='" + updated_on + '\'' +
                 ", content=" + content +
+                ", author=" + author +
                 '}';
     }
+
 }

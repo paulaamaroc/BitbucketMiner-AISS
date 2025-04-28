@@ -26,6 +26,7 @@ class ProjectServiceTest {
     void getRawProjectTest() {
         RawProject rawProject = projectService.getRawProject(workspace, repo_slug);
         System.out.println(rawProject);
+
         assertNotNull(rawProject);
         assertNotNull(rawProject.getUuid());
     }

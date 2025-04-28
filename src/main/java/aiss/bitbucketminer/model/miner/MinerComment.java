@@ -2,13 +2,8 @@ package aiss.bitbucketminer.model.miner;
 
 
 import aiss.bitbucketminer.model.raw.comment.RawComment;
-import aiss.bitbucketminer.model.raw.issue.RawIssue;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class MinerComment {
@@ -25,12 +20,15 @@ public class MinerComment {
     @JsonProperty("updated_at")
     private String updated_at;
 
+    @JsonProperty("author")
+    private MinerUser author;
 
     public MinerComment(RawComment rawComment) {
         this.id = String.valueOf(rawComment.getId());
         this.body = rawComment.getContent() != null ? rawComment.getContent().getRaw() : null;
         this.created_at = rawComment.getCreated_on() != null ? rawComment.getCreated_on() : null;
         this.updated_at = rawComment.getUpdated_on() != null ? rawComment.getUpdated_on() : null;
+        this.author = new MinerUser(rawComment.getAuthor());
     }
     @JsonProperty("id")
     public String getId() {return id;}
@@ -56,6 +54,11 @@ public class MinerComment {
     @JsonProperty("updated_at")
     public void setUpdated_at(String updated_at) {this.updated_at = updated_at;}
 
+    @JsonProperty("author")
+    public MinerUser getAuthor() {return author;}
+
+    @JsonProperty("author")
+    public void setAuthor(MinerUser author) {this.author = author;}
 
     @Override
     public String toString() {
@@ -64,6 +67,8 @@ public class MinerComment {
                 ", body='" + body + '\'' +
                 ", created_at='" + created_at + '\'' +
                 ", updated_at='" + updated_at + '\'' +
+                ", author=" + author +
                 '}';
     }
+
 }

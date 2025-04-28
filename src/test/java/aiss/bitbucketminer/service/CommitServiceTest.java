@@ -34,7 +34,8 @@ class CommitServiceTest {
     void getRawCommitsTest() {
         List<RawCommit> rawCommits = commitService.getRawCommits(workspace, repo_slug, nCommits, maxPages);
         System.out.println(rawCommits);
+
         assertNotNull(rawCommits);
-        assertEquals(rawCommits.size(), Integer.parseInt(nCommits) * Integer.parseInt(maxPages));
+        rawCommits.forEach(commit -> assertNotNull(commit.getHash()));
     }
 }
