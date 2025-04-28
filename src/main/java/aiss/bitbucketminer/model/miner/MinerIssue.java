@@ -65,8 +65,8 @@ public class MinerIssue {
             this.closed_at = null;
         }
 
-//        this.author = rawIssue.getReporter() != null ? new MinerUser(rawIssue.getReporter()) : null;
-//        this.assignee = rawIssue.getAssignee() != null ? new MinerUser(rawIssue.getAssignee()) : null;
+        this.author = rawIssue.getReporter() != null ? new MinerUser(rawIssue.getReporter()) : null;
+        this.assignee = rawIssue.getAssignee() != null ? new MinerUser(rawIssue.getAssignee()) : null;
         this.comments = this.parseComments(List.of());
 
         this.labels = new ArrayList<>();
