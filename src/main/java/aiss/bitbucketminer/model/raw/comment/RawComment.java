@@ -14,19 +14,14 @@ public class RawComment {
     private Integer id;
 
     @JsonProperty("created_on")
-    private String createdOn;
+    private String created_on;
 
     @JsonProperty("updated_on")
-    private String updatedOn;
+    private String updated_on;
 
     @JsonProperty("content")
     private RawCommentContent content;
 
-    @JsonProperty("user")
-    private RawUser user;
-
-    @JsonProperty("issue")
-    private RawIssue issue;
 
 
     // Getters & Setters
@@ -37,17 +32,25 @@ public class RawComment {
     @JsonProperty("id")
     public void setId(Integer id) {this.id = id;}
 
-    @JsonProperty("created_at")
-    public String getCreatedOn() {return createdOn;}
+    @JsonProperty("created_on")
+    public String getCreated_on() {
+        return created_on;
+    }
 
-    @JsonProperty("created_at")
-    public void setCreatedOn(String createdOn) {this.createdOn = createdOn;}
+    @JsonProperty("created_on")
+    public void setCreated_on(String created_on) {
+        this.created_on = created_on;
+    }
 
-    @JsonProperty("updated_at")
-    public String getUpdatedOn() {return updatedOn;}
+    @JsonProperty("updated_on")
+    public String getUpdated_on() {
+        return updated_on;
+    }
 
-    @JsonProperty("updated_at")
-    public void setUpdatedOn(String updatedOn) {this.updatedOn = updatedOn;}
+    @JsonProperty("updated_on")
+    public void setUpdated_on(String updated_on) {
+        this.updated_on = updated_on;
+    }
 
     @JsonProperty("content")
     public RawCommentContent getContent() {return content;}
@@ -55,27 +58,14 @@ public class RawComment {
     @JsonProperty("content")
     public void setContent(RawCommentContent content) {this.content = content;}
 
-    @JsonProperty("user")
-    public RawUser getUser() {return user;}
-
-    @JsonProperty("user")
-    public void setUser(RawUser user) {this.user = user;}
-
-    @JsonProperty("issue")
-    public RawIssue getIssue() {return issue;}
-
-    @JsonProperty("issue")
-    public void setIssue(RawIssue issue) {this.issue = issue;}
 
     @Override
     public String toString() {
         return "RawComment{" +
                 "id=" + id +
-                ", createdOn='" + createdOn + '\'' +
-                ", updatedOn='" + updatedOn + '\'' +
+                ", createdOn='" + created_on + '\'' +
+                ", updatedOn='" + updated_on + '\'' +
                 ", content=" + content +
-                ", user=" + user +
-                ", issue=" + issue +
                 '}';
     }
 }

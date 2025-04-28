@@ -2,9 +2,11 @@ package aiss.bitbucketminer.controller;
 
 import aiss.bitbucketminer.exception.ProjectNotFoundException;
 import aiss.bitbucketminer.model.miner.MinerProject;
+import aiss.bitbucketminer.model.raw.comment.RawComment;
 import aiss.bitbucketminer.model.raw.commit.RawCommit;
 import aiss.bitbucketminer.model.raw.issue.RawIssue;
 import aiss.bitbucketminer.model.raw.project.RawProject;
+import aiss.bitbucketminer.service.CommentService;
 import aiss.bitbucketminer.service.CommitService;
 import aiss.bitbucketminer.service.IssueService;
 import aiss.bitbucketminer.service.ProjectService;
@@ -12,6 +14,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/bitbucket")
@@ -25,6 +29,9 @@ public class ProjectController {
 
     @Autowired
     IssueService issueService;
+
+    @Autowired
+    CommentService commentService;
 
     @GetMapping("/{workspace}/{repo_slug}")
     public MinerProject findOne(
@@ -42,8 +49,13 @@ public class ProjectController {
 
         List<RawCommit> rawCommits = this.commitService.getRawCommits(workspace, repo_slug, nCommits, maxPages);
         List<RawIssue> rawIssues = this.issueService.getRawIssues(workspace, repo_slug, nIssues, maxPages);
+        Map<String, List<RawComment>> rawComments = rawIssues.stream()
+                .collect(Collectors.toMap(
+                        i -> i.getId().toString(),
+                        i -> this.commentService.getRawComments(workspace, repo_slug, maxPages, i.getId())
+                ));
 
-        return new MinerProject(rawProject, rawCommits, rawIssues);
+        return new MinerProject(rawProject, rawCommits, rawIssues, rawComments);
     }
 
 }

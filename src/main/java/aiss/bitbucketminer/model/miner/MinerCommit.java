@@ -48,9 +48,9 @@ public class MinerCommit {
     private String[] parseMessage (String message) {
         String[] parts = message.split("\n\n", 2);
         String title = parts[0];
-        String body = parts.length > 1 ? parts[1] : "";
+        String body = parts.length > 1 ? parts[1] : null;
 
-        return new String[] { title.trim(), body.trim() };
+        return new String[] { title.trim(), body != null ? body.trim() : null };
     }
 
     private String[] parseAuthor (String author) {

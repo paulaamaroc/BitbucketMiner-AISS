@@ -1,5 +1,6 @@
 package aiss.bitbucketminer.model.miner;
 
+import aiss.bitbucketminer.model.raw.comment.RawComment;
 import aiss.bitbucketminer.model.raw.commit.RawCommit;
 import aiss.bitbucketminer.model.raw.issue.RawIssue;
 import aiss.bitbucketminer.model.raw.project.RawProject;
@@ -7,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
+import java.util.Map;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class MinerProject {
@@ -29,21 +31,22 @@ public class MinerProject {
     public MinerProject(
             RawProject rawProject,
             List<RawCommit> rawCommits,
-            List<RawIssue> rawIssues
+            List<RawIssue> rawIssues,
+            Map<String, List<RawComment>> rawComments
     ) {
         this.id = rawProject.getUuid();
         this.name = rawProject.getName();
         this.web_url = rawProject.getWebsite();
         this.commits = this.parseCommits(rawCommits);
-        this.issues = this.parseIssues(rawIssues);
+        this.issues = this.parseIssues(rawIssues, rawComments);
     }
 
     public List<MinerCommit> parseCommits (List<RawCommit> rawCommits) {
         return rawCommits.stream().map(MinerCommit::new).toList();
     }
 
-    public List<MinerIssue> parseIssues (List<RawIssue> rawIssues) {
-        return rawIssues.stream().map(MinerIssue::new).toList();
+    public List<MinerIssue> parseIssues (List<RawIssue> rawIssues, Map<String, List<RawComment>> rawComments) {
+        return rawIssues.stream().map(p -> new MinerIssue(p, rawComments.get(p.getId().toString()))).toList();
     }
 
     @JsonProperty("id")
