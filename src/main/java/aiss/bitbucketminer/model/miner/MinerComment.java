@@ -23,9 +23,10 @@ public class MinerComment {
     @JsonProperty("author")
     private MinerUser author;
 
+    public MinerComment() {}
     public MinerComment(RawComment rawComment) {
         this.id = String.valueOf(rawComment.getId());
-        this.body = rawComment.getContent() != null ? rawComment.getContent().getRaw() : null;
+        this.body = rawComment.getContent().getRaw() != null ? rawComment.getContent().getRaw() : "-";
         this.created_at = rawComment.getCreated_on() != null ? rawComment.getCreated_on() : null;
         this.updated_at = rawComment.getUpdated_on() != null ? rawComment.getUpdated_on() : null;
         this.author = new MinerUser(rawComment.getAuthor());

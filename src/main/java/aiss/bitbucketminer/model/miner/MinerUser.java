@@ -22,6 +22,7 @@ public class MinerUser {
     @JsonProperty("web_url")
     private String web_url;
 
+    public MinerUser() {}
     public MinerUser(RawUser rawUser) {
         this.id = rawUser.getUuid();
         this.username = rawUser.getNickname();

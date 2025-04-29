@@ -3,10 +3,8 @@ package aiss.bitbucketminer.model.miner;
 
 import aiss.bitbucketminer.model.raw.comment.RawComment;
 import aiss.bitbucketminer.model.raw.issue.RawIssue;
-import aiss.bitbucketminer.service.CommentService;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,8 +48,7 @@ public class MinerIssue {
     @JsonProperty("comments")
     private List<MinerComment> comments;
 
-
-    //Constructor con RawIssue
+    public MinerIssue() {}
     public MinerIssue(RawIssue rawIssue, List<RawComment> rawComments) {
         if (rawIssue.getId() != null) {
             this.id = String.valueOf(rawIssue.getId());

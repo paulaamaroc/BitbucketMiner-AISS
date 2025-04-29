@@ -28,6 +28,7 @@ public class MinerProject {
     @JsonProperty("issues")
     private List<MinerIssue> issues;
 
+    public MinerProject() {}
     public MinerProject(
             RawProject rawProject,
             List<RawCommit> rawCommits,

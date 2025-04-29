@@ -28,6 +28,7 @@ public class MinerCommit {
     @JsonProperty("web_url")
     private String web_url;
 
+    public MinerCommit() {}
     public MinerCommit(
             RawCommit rawCommit
     ) {
