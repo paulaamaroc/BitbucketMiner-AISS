@@ -41,5 +41,6 @@ class ProjectControllerTest {
 
         project.getCommits().forEach(commit -> assertNotNull(commit.getId()));
         project.getIssues().forEach(issue -> assertNotNull(issue.getId()));
+        project.getIssues().forEach(issue -> issue.getComments().forEach(comment -> assertNotNull(comment.getId())));
     }
 }
