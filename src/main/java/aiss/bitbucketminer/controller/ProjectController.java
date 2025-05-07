@@ -20,10 +20,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException.*;
 import org.springframework.web.client.RestTemplate;
@@ -141,6 +138,7 @@ public class ProjectController {
             )
     })
     @PostMapping("/{workspace}/{repo_slug}")
+    @ResponseStatus(HttpStatus.CREATED)
     public MinerProject insertOne(
             @Parameter(description = "Workspace of the project") @PathVariable String workspace,
             @Parameter(description = "Repository slug of the project") @PathVariable String repo_slug,
