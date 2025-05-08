@@ -65,7 +65,7 @@ public class ProjectController {
                             @Content(
                                     schema = @Schema(implementation = MinerProject.class),
                                     mediaType = "application/json"
-                            ),
+                            )
                     }
             ),
             @ApiResponse(
@@ -115,7 +115,7 @@ public class ProjectController {
                             @Content(
                                     schema = @Schema(implementation = MinerProject.class),
                                     mediaType = "application/json"
-                            ),
+                            )
                     }
             ),
             @ApiResponse(
